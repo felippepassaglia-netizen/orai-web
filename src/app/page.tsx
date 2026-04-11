@@ -13,8 +13,7 @@ export default function Home() {
             <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] lowercase">
               seu celular<br />
               está te<br />
-              <span className="text-primary">afastando de</span><br />
-              <span className="text-primary">deus</span>
+              <span className="text-primary">afastando de deus</span>
             </h1>
             <p className="text-2xl md:text-3xl font-medium text-muted-foreground tracking-tight lowercase">
               bloqueie seu celular até você <span className="text-primary">orar</span>
@@ -38,8 +37,8 @@ export default function Home() {
             {/* Google Play Button */}
             <a href="#" className="transition-transform hover:scale-105">
               <div className="bg-black text-white rounded-2xl px-6 py-3 flex items-center gap-3 border border-white/10">
-                <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L18.81,17.12L4.65,22.35C4.31,22.48 3.96,22.45 3.69,22.31L13.5,12.5L16.81,15.12M13.5,11.5L3.69,1.69C3.96,1.55 4.31,1.52 4.65,1.65L18.81,6.88L16.81,8.88L13.5,11.5M14.5,12.5L17.5,10.12L21.35,11.5C21.75,11.64 22,12 22,12.5C22,13 21.75,13.36 21.35,13.5L17.5,14.88L14.5,12.5Z"/>
+                <svg className="w-8 h-8" viewBox="0 0 512 512" fill="currentColor">
+                  <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-127.3 60.1 60.1L104.6 499z"/>
                 </svg>
                 <div className="flex flex-col items-start leading-tight">
                   <span className="text-[10px] uppercase font-bold opacity-70">Disponível no</span>
