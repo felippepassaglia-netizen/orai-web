@@ -78,7 +78,7 @@ export default function Home() {
             <a href="#" className="hover:text-primary transition-colors">contato</a>
           </nav>
           <p className="text-sm text-muted-foreground/60">
-            © 2026 prayer lock. todos os direitos reservados.
+            © 2026 orai. todos os direitos reservados.
           </p>
         </div>
       </footer>

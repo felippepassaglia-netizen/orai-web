@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PrayerLock - Foco na sua Fé',
+  title: 'Orai - Foco na sua Fé',
   description: 'Um ambiente focado para seu crescimento espiritual. Bloqueie distrações, priorize suas orações.',
 };
 
