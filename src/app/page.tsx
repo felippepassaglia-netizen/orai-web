@@ -13,8 +13,8 @@ export default function Home() {
             <h1 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9] lowercase">
               seu celular<br />
               está te<br />
-              afastando de<br />
-              <span className="text-primary italic">deus</span>
+              <span className="text-primary">afastando de</span><br />
+              <span className="text-primary">deus</span>
             </h1>
             <p className="text-2xl md:text-3xl font-medium text-muted-foreground tracking-tight lowercase">
               bloqueie seu celular até você <span className="text-primary">orar</span>
