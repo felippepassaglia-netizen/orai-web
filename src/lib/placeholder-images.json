@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-mockup",
+      "description": "PrayerLock smartphone mockup showing the app interface",
+      "imageUrl": "https://picsum.photos/seed/prayerlock-hero/800/1200",
+      "imageHint": "smartphone app interface"
+    },
+    {
+      "id": "feature-focus",
+      "description": "A person peacefully praying with a focused expression",
+      "imageUrl": "https://picsum.photos/seed/prayer-focus/600/400",
+      "imageHint": "peaceful prayer"
+    },
+    {
+      "id": "feature-lock",
+      "description": "Conceptual image of digital focus and locking distractions",
+      "imageUrl": "https://picsum.photos/seed/digital-lock/600/400",
+      "imageHint": "digital focus"
+    }
+  ]
 }
