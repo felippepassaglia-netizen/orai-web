@@ -33,19 +33,6 @@ export default function Home() {
                 </div>
               </div>
             </a>
-
-            {/* Google Play Button */}
-            <a href="#" className="transition-transform hover:scale-105">
-              <div className="bg-black text-white rounded-2xl px-6 py-3 flex items-center gap-3 border border-white/10">
-                <svg className="w-8 h-8" viewBox="0 0 512 512" fill="currentColor">
-                  <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l220.7-127.3 60.1 60.1L104.6 499z"/>
-                </svg>
-                <div className="flex flex-col items-start leading-tight">
-                  <span className="text-[10px] uppercase font-bold opacity-70">Disponível no</span>
-                  <span className="text-xl font-bold">Google Play</span>
-                </div>
-              </div>
-            </a>
           </div>
         </div>
 
