@@ -39,7 +39,7 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Lado Direito: Vídeo Mockup */}
+        {/* Lado Direito: Vídeo Mockup com moldura arredondada */}
         <div className="w-full max-w-[220px] md:max-w-[280px] aspect-[9/19] relative rounded-[3.5rem] border-[10px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.25)] animate-fade-in bg-black">
           {videoPlaceholder && (
             <video 
