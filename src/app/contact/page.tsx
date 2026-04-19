@@ -17,7 +17,7 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simular envio de e-mail
+    // Simulação de envio
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     toast({
