@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -61,7 +62,7 @@ export default function Home() {
           <nav className="flex flex-wrap justify-center gap-x-10 text-[11px] font-bold text-muted-foreground/50 uppercase tracking-[0.2em]">
             <Link href="/legal?tab=terms" className="hover:text-primary transition-colors">termos</Link>
             <Link href="/legal?tab=privacy" className="hover:text-primary transition-colors">privacidade</Link>
-            <Link href="mailto:felippepassagliaa@gmail.com" className="hover:text-primary transition-colors">contato</Link>
+            <Link href="/contact" className="hover:text-primary transition-colors">contato</Link>
           </nav>
           <p className="text-[10px] text-muted-foreground/30 font-semibold uppercase tracking-[0.25em]">
             © 2026 orai. todos os direitos reservados.

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, Suspense } from 'react';
@@ -239,8 +240,8 @@ function LegalContent() {
             <div className="bg-[#1A1A1A] rounded-2xl p-10 text-center mt-[60px]">
               <h4 className="font-serif text-[24px] text-white mb-3">Dúvidas sobre Privacidade?</h4>
               <p className="text-white/60 text-[14px] mb-6">Entre em contato com nosso responsável pelo tratamento de dados.</p>
-              <Link href="mailto:felippepassagliaa@gmail.com" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
-                felippepassagliaa@gmail.com
+              <Link href="mailto:contato@orai.site" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
+                contato@orai.site
               </Link>
             </div>
           </section>
@@ -417,8 +418,8 @@ function LegalContent() {
             <div className="bg-[#1A1A1A] rounded-2xl p-10 text-center mt-[60px]">
               <h4 className="font-serif text-[24px] text-white mb-3">Dúvidas sobre os Termos?</h4>
               <p className="text-white/60 text-[14px] mb-6">Entre em contato com nossa equipe de suporte.</p>
-              <Link href="mailto:felippepassagliaa@gmail.com" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
-                felippepassagliaa@gmail.com
+              <Link href="mailto:contato@orai.site" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
+                contato@orai.site
               </Link>
             </div>
           </section>
