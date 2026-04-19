@@ -7,18 +7,18 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1a1a1a] font-body selection:bg-primary/20 overflow-x-hidden">
-      <main className="flex-1 flex flex-col md:flex-row items-center justify-center container mx-auto px-6 py-12 gap-12 md:gap-24">
+      <main className="flex-1 flex flex-col md:flex-row items-center justify-center container mx-auto px-6 py-12 gap-12 md:gap-20">
         
         {/* Lado Esquerdo: Conteúdo de Texto e Botão */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-8 max-w-xl">
           <div className="space-y-4">
-            <h1 className="text-6xl md:text-[5.5rem] font-black tracking-tighter leading-[0.85] lowercase">
-              seu celular<br />
+            <h1 className="text-6xl md:text-[5.5rem] font-black tracking-tighter leading-[0.85]">
+              Seu celular<br />
               está te<br />
-              <span className="text-primary">afastando de<br />deus</span>
+              <span className="text-primary">afastando de<br />Deus</span>
             </h1>
-            <p className="text-lg md:text-xl font-medium text-muted-foreground tracking-tight lowercase">
-              bloqueie seu celular até você <span className="text-primary font-bold">orar</span>
+            <p className="text-lg md:text-xl font-medium text-muted-foreground tracking-tight">
+              bloqueie seu celular até você <span className="text-primary font-bold uppercase">orar</span>
             </p>
           </div>
 
@@ -38,8 +38,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Lado Direito: Vídeo Mockup (Menor e com Borda) */}
-        <div className="w-full max-w-[240px] md:max-w-[280px] aspect-[9/19] relative rounded-[2.5rem] border-[8px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.25)] animate-fade-in bg-black">
+        {/* Lado Direito: Vídeo Mockup (Ajustado) */}
+        <div className="w-full max-w-[220px] md:max-w-[260px] aspect-[9/19] relative rounded-[2.5rem] border-[8px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.2)] animate-fade-in bg-black">
           {videoPlaceholder && (
             <video 
               src={videoPlaceholder.imageUrl} 
