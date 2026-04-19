@@ -40,8 +40,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Lado Direito: Vídeo Mockup sem bordas pretas */}
-        <div className="w-full max-w-[220px] md:max-w-[280px] aspect-[9/19] relative rounded-[3.5rem] border-[12px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.25)] animate-fade-in">
+        {/* Lado Direito: Vídeo Mockup com moldura arredondada */}
+        <div className="w-full max-w-[220px] md:max-w-[280px] aspect-[9/19] relative rounded-[3.5rem] border-[12px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.25)] animate-fade-in bg-white">
           {videoPlaceholder && (
             <video 
               src={videoPlaceholder.imageUrl} 
@@ -49,7 +49,7 @@ export default function Home() {
               loop 
               muted 
               playsInline
-              className="w-full h-full object-cover bg-white"
+              className="w-full h-full object-cover"
             />
           )}
         </div>

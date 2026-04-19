@@ -381,7 +381,7 @@ function LegalContent() {
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">07</div>
               <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Propriedade Intelectual</h3>
-              <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Todo o conteúdo do ORAI, incluindo design, código, textos, imagens e marca, é propriedade exclusiva de Felippe Passaglia e está protegido por leis de direitos autorais. É proibido reproduzir, distribuir ou criar obras derivadas sem autorização expressa por escrito.</p>
+              <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Todo o conteúdo do ORAI, incluindo design, código, textos, images e marca, é propriedade exclusiva de Felippe Passaglia e está protegido por leis de direitos autorais. É proibido reproduzir, distribuir ou criar obras derivadas sem autorização expressa por escrito.</p>
             </div>
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
