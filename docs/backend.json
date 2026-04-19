@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile information within the application. Authentication is handled externally.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's preferred display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, primarily for communication (not for authentication).",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrayerCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PrayerCategory",
+      "type": "object",
+      "description": "Represents a category for organizing prayer requests.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PrayerCategory entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the prayer category (e.g., 'Health', 'Finances')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the prayer category."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the prayer category was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the prayer category was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrayerRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PrayerRequest",
+      "type": "object",
+      "description": "Represents a specific prayer request submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PrayerRequest entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who created this prayer request. (Relationship: UserProfile 1:N PrayerRequest)"
+        },
+        "title": {
+          "type": "string",
+          "description": "A concise title for the prayer request."
+        },
+        "description": {
+          "type": "string",
+          "description": "The detailed description of the prayer request."
+        },
+        "isPrivate": {
+          "type": "boolean",
+          "description": "Indicates if the prayer request is private (only visible to the creator) or public/shared."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the prayer request (e.g., 'active', 'answered', 'closed')."
+        },
+        "prayerCategoryIds": {
+          "type": "array",
+          "description": "References to PrayerCategory entities that classify this prayer request. (Relationship: PrayerCategory N:N PrayerRequest)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the prayer request was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when the prayer request was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "description",
+        "isPrivate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores individual user profiles, where the document ID matches the Firebase Authentication UID. Access is restricted to the owner (userId must match request.auth.uid).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user, matching their Firebase Authentication UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/prayer_categories/{categoryId}",
+        "definition": {
+          "entityName": "PrayerCategory",
+          "schema": {
+            "$ref": "#/backend/entities/PrayerCategory"
+          },
+          "description": "Stores global, predefined categories for prayer requests. Typically read-only for users, managed by administrators.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the prayer category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/private_prayer_requests/{prayerRequestId}",
+        "definition": {
+          "entityName": "PrayerRequest",
+          "schema": {
+            "$ref": "#/backend/entities/PrayerRequest"
+          },
+          "description": "Stores prayer requests marked as private ('isPrivate: true'). Only accessible by the creating user (userId in path must match request.auth.uid). Includes denormalized 'userId' field for robust ownership checks.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns this private prayer request, matching their Firebase Authentication UID."
+            },
+            {
+              "name": "prayerRequestId",
+              "description": "The unique identifier for the private prayer request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/public_prayer_requests/{prayerRequestId}",
+        "definition": {
+          "entityName": "PrayerRequest",
+          "schema": {
+            "$ref": "#/backend/entities/PrayerRequest"
+          },
+          "description": "Stores prayer requests marked as public ('isPrivate: false'). Accessible to all authenticated users for reading. Includes denormalized 'userId' field for owner-specific write operations (e.g., editing by owner).",
+          "params": [
+            {
+              "name": "prayerRequestId",
+              "description": "The unique identifier for the public prayer request."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to be secure, scalable, and debuggable, heavily emphasizing authorization independence and adherence to Query-As-Permissions (QAPs).\n\n**Authorization Independence:**\n1.  **UserProfile:** Each user's profile is stored at `/users/{userId}` where `{userId}` directly corresponds to `request.auth.uid`. This path-based ownership makes authorization atomic and explicit; a user can only interact with their own profile by matching their UID to the document ID. No `get()` calls are required for basic profile ownership checks.\n2.  **PrayerRequest (Private):** Private prayer requests are nested under the user's path at `/users/{userId}/private_prayer_requests/{prayerRequestId}`. This structure inherently ensures that only the owner (`request.auth.uid` matching `{userId}`) can access their private requests. The `userId` field within the `PrayerRequest` document denormalizes ownership, allowing for simple rules like `request.auth.uid == resource.data.userId` for write operations, further removing the need for `get()` calls to parent documents.\n3.  **PrayerRequest (Public):** Public prayer requests are stored in a top-level collection at `/public_prayer_requests/{prayerRequestId}`. Each public prayer request document includes the `userId` of its creator. This denormalization allows the owner to perform write operations (update/delete) on their public requests with a simple `request.auth.uid == resource.data.userId` check, while read access can be granted globally without complex lookups.\n4.  **PrayerCategory:** These are global, read-only categories. Their authorization is simple: all authenticated users can read them, and only administrators (if a `/roles_admin/{uid}` collection were implemented) could write to them. No `get()` calls are needed for authorization.\n\n**Query-As-Permissions (QAPs):**\n1.  **Structural Segregation for Prayer Requests:** The most critical aspect for QAPs is the segregation of `PrayerRequest` into two distinct collections: `/users/{userId}/private_prayer_requests` and `/public_prayer_requests`. This eliminates the 'rules are not filters' problem.\n    *   Clients needing to fetch private requests will query `/users/{request.auth.uid}/private_prayer_requests`, and the security rules will only permit access if `request.auth.uid` matches the `{userId}` in the path. This automatically filters for the user's own private requests.\n    *   Clients needing to fetch public requests will query `/public_prayer_requests`. Security rules will allow all authenticated users to read documents from this collection. No filtering by rules is attempted for list operations, thus adhering to QAPs.\n2.  **UserProfile:** A `list` operation on `/users` for a specific `userId` is naturally permissioned as `request.auth.uid` must match the `userId` in the path, ensuring a user can only list their own profile (if such an operation were even typical).\n3.  **PrayerCategory:** `list` operations on `/prayer_categories` are inherently secure as they are designed for global read access by authenticated users."
+  }
+}

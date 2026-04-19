@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY:
+     * This ruleset implements a strict ownership-based model combined with structural segregation for public and 
+     * private data. It prioritizes Authorization Independence and Query-As-Permissions (QAP) to ensure scalability 
+     * and minimize expensive cross-document lookups (get() calls).
+     * 
+     * DATA STRUCTURE:
+     * - /users/{userId}: Root profiles where document ID matches the authenticated UID.
+     * - /prayer_categories/{categoryId}: Global, read-only administrative data.
+     * - /users/{userId}/private_prayer_requests/{requestId}: Subcollection for private data accessible only by the owner.
+     * - /public_prayer_requests/{requestId}: Top-level collection for shared data with owner-only write permissions.
+     * 
+     * KEY SECURITY DECISIONS:
+     * 1. Path-Based Authorization: Most authorization decisions are derived from the document path (e.g., /users/{userId}),
+     *    ensuring that a user's permission to access a tree is tied directly to their UID.
+     * 2. Structural Segregation: Private and Public prayer requests are kept in separate collections. This prevents 
+     *    accidental data leakage and allows the client to query for "all public requests" without needing complex 
+     *    filters that security rules would otherwise have to enforce.
+     * 3. Denormalization for Performance: The 'userId' field is required within PrayerRequest documents to allow 
+     *    immediate ownership verification during writes without fetching parent documents.
+     * 4. Prototyping Flexibility: While authorization is strictly enforced (who can access), the specific shape 
+     *    and data types of fields (what is sent) are not validated to allow for rapid frontend iteration.
+     */
+
+    // --- Helper Functions ---
+
+    /** Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Checks if the authenticated user matches the provided ID. */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    /** Checks if the document exists and the user is the owner (via path ID). */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** Validates that the incoming document data sets the correct ownership ID. */
+    function hasOwnerId(ownerId) {
+      return request.resource.data.userId == ownerId;
+    }
+
+    /** Validates that the existing document data matches the user's UID. */
+    function isDocOwner() {
+      return resource.data.userId == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for the UserProfile entity. Document ID must match the Auth UID.
+     * @path /users/{userId}
+     * @allow Authenticated user (get, list, create, update, delete) where userId == request.auth.uid.
+     * @deny Any user attempting to read or write a profile other than their own.
+     * @principle Path-based ownership and relational integrity for user-specific roots.
+     */
+    match /users/{userId} {
+      allow get, list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isSignedIn() && isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+
+      /**
+       * @description Rules for private prayer requests nested under a specific user.
+       * @path /users/{userId}/private_prayer_requests/{prayerRequestId}
+       * @allow Owner of the parent user path (get, list, create, update, delete).
+       * @deny Users attempting to access the private requests of other users.
+       * @principle Structural segregation of private data and path-based authorization.
+       */
+      match /private_prayer_requests/{prayerRequestId} {
+        allow get, list: if isSignedIn() && isOwner(userId);
+        allow create: if isSignedIn() && isOwner(userId) && hasOwnerId(userId);
+        allow update: if isSignedIn() && isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isSignedIn() && isExistingOwner(userId);
+      }
+    }
+
+    /**
+     * @description Rules for global prayer categories.
+     * @path /prayer_categories/{categoryId}
+     * @allow Any authenticated user (get, list).
+     * @deny Any user (create, update, delete) - managed by backend/admin only.
+     * @principle Read-only global configuration data.
+     */
+    match /prayer_categories/{categoryId} {
+      allow get, list: if isSignedIn();
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Rules for public prayer requests. Shared for reading, owned for writing.
+     * @path /public_prayer_requests/{prayerRequestId}
+     * @allow Any authenticated user (get, list). Document owner (create, update, delete).
+     * @deny Non-owners attempting to modify or delete public requests.
+     * @principle Public read with owner-only writes using denormalized ownership fields.
+     */
+    match /public_prayer_requests/{prayerRequestId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn() && hasOwnerId(request.auth.uid);
+      allow update: if isSignedIn() && resource != null && isDocOwner() && request.resource.data.userId == resource.data.userId;
+      allow delete: if isSignedIn() && resource != null && isDocOwner();
+    }
+  }
+}
