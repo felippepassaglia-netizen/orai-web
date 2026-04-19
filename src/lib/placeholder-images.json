@@ -17,6 +17,12 @@
       "description": "Conceptual image of digital focus and locking distractions",
       "imageUrl": "https://picsum.photos/seed/digital-lock/600/400",
       "imageHint": "digital focus"
+    },
+    {
+      "id": "app-video-mockup",
+      "description": "Video preview of the Orai app",
+      "imageUrl": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "imageHint": "app video"
     }
   ]
 }

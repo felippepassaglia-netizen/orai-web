@@ -1,8 +1,8 @@
-import Image from 'next/image';
+
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
-  const mockupImage = PlaceHolderImages.find(img => img.id === 'hero-mockup');
+  const videoPlaceholder = PlaceHolderImages.find(img => img.id === 'app-video-mockup');
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1a1a1a]">
@@ -36,17 +36,17 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Content - Mockup Card */}
-        <div className="w-full max-w-[450px] aspect-[3/4] relative bg-primary rounded-[3.5rem] p-12 flex items-center justify-center shadow-2xl overflow-hidden">
-          <div className="relative w-full h-full transform scale-110 translate-y-8">
-            {mockupImage && (
-              <Image 
-                src={mockupImage.imageUrl} 
-                alt={mockupImage.description}
-                fill
-                className="object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)]"
-                priority
-                data-ai-hint="smartphone app"
+        {/* Right Content - Mockup Video Card */}
+        <div className="w-full max-w-[450px] aspect-[3/4] relative bg-primary rounded-[3.5rem] p-4 flex items-center justify-center shadow-2xl overflow-hidden">
+          <div className="relative w-full h-full rounded-[2.5rem] overflow-hidden bg-black shadow-inner">
+            {videoPlaceholder && (
+              <video 
+                src={videoPlaceholder.imageUrl} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline
+                className="w-full h-full object-cover"
               />
             )}
           </div>
