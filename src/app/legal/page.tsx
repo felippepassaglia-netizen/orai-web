@@ -265,7 +265,7 @@ function LegalContent() {
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">01</div>
               <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Aceitação dos Termos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
-                Ao baixar, instalar ou usar o aplicativo ORAI, você concorda com estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não use o aplicativo.
+                Ao baixar, instalar ou usar o aplicativo ORAI, você concorda com estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não use the aplicativo.
               </p>
               <div className="bg-[#FFF0EB] border-l-4 border-[#FF6B35] p-5 py-6 rounded-r-lg my-6">
                 <p className="font-semibold text-[14px] text-[#1A1A1A]">
