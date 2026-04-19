@@ -16,6 +16,7 @@ function LegalContent() {
 
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-[#1A1A1A] font-sans font-light leading-relaxed antialiased">
+      {/* Header */}
       <header className="bg-white border-b border-[#E8E8E8] px-10 py-6 sticky top-0 z-[100] flex items-center gap-4">
         <div className="w-10 h-10 bg-[#FF6B35] rounded-[10px] flex items-center justify-center">
           <svg className="w-[22px] h-[22px] fill-white" viewBox="0 0 24 24">
@@ -26,6 +27,7 @@ function LegalContent() {
         <span className="text-[13px] text-[#6B6B6B] ml-auto">Documentos Legais</span>
       </header>
 
+      {/* Nav tabs */}
       <div className="flex bg-white border-b-2 border-[#E8E8E8] px-10">
         <button
           onClick={() => setActiveTab('privacy')}
@@ -423,6 +425,7 @@ function LegalContent() {
         )}
       </div>
 
+      {/* Footer */}
       <footer className="text-center p-10 border-t border-[#E8E8E8] mt-20 text-[#6B6B6B] text-[13px]">
         <p>© 2026 <strong className="text-[#FF6B35]">ORAI</strong> — Desenvolvido com 🙏 no Brasil por Felippe Passaglia</p>
         <p className="mt-2">Todos os direitos reservados · ORAI - Oração e Bloqueio de Apps</p>
