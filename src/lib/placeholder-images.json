@@ -20,8 +20,8 @@
     },
     {
       "id": "app-video-mockup",
-      "description": "Vídeo do app Orai",
-      "imageUrl": "https://drive.google.com/uc?export=download&id=1saOuEPOtyjXV4scN29dcP11zmh5cyx0Y",
+      "description": "Vídeo oficial do app orai",
+      "imageUrl": "https://res.cloudinary.com/did3bjinh/video/upload/v1776624258/video_site_szo3fb.mp4",
       "imageHint": "app video"
     }
   ]
