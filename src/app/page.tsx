@@ -1,6 +1,7 @@
 'use client';
 
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Link from 'next/link';
 
 export default function Home() {
   const videoPlaceholder = PlaceHolderImages.find(img => img.id === 'app-video-mockup');
@@ -12,7 +13,7 @@ export default function Home() {
         {/* Lado Esquerdo: Conteúdo de Texto e Botão */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-8 max-w-xl">
           <div className="space-y-4">
-            <h1 className="text-6xl md:text-[5.5rem] font-black tracking-tighter leading-[0.85]">
+            <h1 className="text-5xl md:text-[5.5rem] font-black tracking-tighter leading-[0.9]">
               Seu celular<br />
               está te<br />
               <span className="text-primary">afastando de<br />Deus</span>
@@ -38,8 +39,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Lado Direito: Vídeo Mockup (Ajustado) */}
-        <div className="w-full max-w-[220px] md:max-w-[260px] aspect-[9/19] relative rounded-[2.5rem] border-[8px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.2)] animate-fade-in bg-black">
+        {/* Lado Direito: Vídeo Mockup com Cantos Arredondados */}
+        <div className="w-full max-w-[200px] md:max-w-[240px] aspect-[9/19] relative rounded-[3rem] border-[10px] border-primary overflow-hidden shadow-[0_40px_80px_rgba(255,102,0,0.2)] animate-fade-in bg-black">
           {videoPlaceholder && (
             <video 
               src={videoPlaceholder.imageUrl} 
@@ -55,12 +56,12 @@ export default function Home() {
       </main>
 
       {/* Rodapé */}
-      <footer className="py-8">
+      <footer className="py-8 mt-auto">
         <div className="container mx-auto px-6 flex flex-col items-center gap-4">
           <nav className="flex flex-wrap justify-center gap-x-8 text-[10px] font-bold text-muted-foreground/40 uppercase tracking-[0.2em]">
-            <a href="#" className="hover:text-primary transition-colors">termos</a>
-            <a href="#" className="hover:text-primary transition-colors">privacidade</a>
-            <a href="#" className="hover:text-primary transition-colors">contato</a>
+            <Link href="/legal?tab=terms" className="hover:text-primary transition-colors">termos</Link>
+            <Link href="/legal?tab=privacy" className="hover:text-primary transition-colors">privacidade</Link>
+            <Link href="mailto:felippepassagliaa@gmail.com" className="hover:text-primary transition-colors">contato</Link>
           </nav>
           <p className="text-[9px] text-muted-foreground/30 font-semibold uppercase tracking-[0.25em]">
             © 2026 orai. todos os direitos reservados.
