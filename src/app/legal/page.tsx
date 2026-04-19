@@ -155,7 +155,7 @@ function LegalContent() {
                 {[
                   { label: 'Uso individual', desc: 'O bloqueio é configurado e controlado exclusivamente pelo próprio usuário — não há controle parental ou monitoramento de terceiros.' },
                   { label: 'Dados locais', desc: 'Todos os dados de tempo de tela e aplicativos bloqueados são processados localmente no seu dispositivo e nunca enviados para nossos servidores.' },
-                  { label: 'Sem compartilhamento', desc: 'Não compartilhamos dados de uso do dispositivo com nenhum terceiro, incluindo anunciantes ou corretores de dados.' },
+                  { label: 'Sem compartilhamento', desc: 'Não compartilhamos dados de uso do dispositivo com nenhum terceiros, incluindo anunciantes ou corretores de dados.' },
                   { label: 'Propósito exclusivo', desc: 'O FamilyControls é usado apenas para permitir que você bloqueie voluntariamente aplicativos distrativos como forma de disciplina espiritual pessoal.' }
                 ].map((item, i) => (
                   <li key={i} className="pl-6 relative py-[10px] border-b border-[#E8E8E8] text-[#444] text-[15px] last:border-0">
