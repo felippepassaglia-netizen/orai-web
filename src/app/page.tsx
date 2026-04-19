@@ -5,7 +5,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1a1a1a] font-body selection:bg-primary/20">
-      <main className="flex-1 flex flex-col items-center justify-center container mx-auto px-6 py-12 text-center gap-10">
+      <main className="flex-1 flex flex-col items-center justify-center container mx-auto px-6 py-12 text-center gap-12">
         
         {/* Título e Subtítulo */}
         <div className="space-y-6 max-w-3xl">
