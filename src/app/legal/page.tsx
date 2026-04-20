@@ -16,7 +16,7 @@ function LegalContent() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#1A1A1A] font-sans font-light leading-relaxed antialiased">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#1A1A1A] font-body antialiased">
       {/* Header */}
       <header className="bg-white border-b border-[#E8E8E8] px-10 py-6 sticky top-0 z-[100] flex items-center gap-4">
         <div className="w-10 h-10 bg-[#FF6B35] rounded-[10px] flex items-center justify-center">
@@ -24,7 +24,7 @@ function LegalContent() {
             <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm2 14H10v-1h4v1zm0-3H10v-1h4v1z" />
           </svg>
         </div>
-        <h1 className="font-serif text-[22px] font-bold">ORAI</h1>
+        <h1 className="font-headline text-[22px] font-bold">ORAI</h1>
         <span className="text-[13px] text-[#6B6B6B] ml-auto">Documentos Legais</span>
       </header>
 
@@ -59,7 +59,7 @@ function LegalContent() {
               <div className="inline-flex items-center gap-2 bg-[#FFF0EB] text-[#FF6B35] px-4 py-[6px] rounded-full text-[12px] font-semibold tracking-wider uppercase mb-6">
                 🔒 Privacidade
               </div>
-              <h2 className="font-serif text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
+              <h2 className="font-headline text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
                 Política de Privacidade
               </h2>
               <p className="text-[#6B6B6B] text-[16px] max-w-[500px] mx-auto">
@@ -72,7 +72,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">01</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Quem Somos</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Quem Somos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 O ORAI é um aplicativo cristão de hábito de oração e bloqueio de aplicativos, desenvolvido e operado por
                 Felippe Passaglia, com sede no Brasil. Este documento descreve nossas práticas de privacidade em relação
@@ -100,7 +100,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">02</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Informações que Coletamos</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Informações que Coletamos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 O ORAI coleta apenas as informações estritamente necessárias para fornecer o serviço de oração
                 personalizada e gerenciamento de uso do dispositivo.
@@ -123,7 +123,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">03</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Como Usamos suas Informações</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Como Usamos suas Informações</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Usamos suas informações exclusivamente para:</p>
               <ul className="my-4">
                 {[
@@ -148,7 +148,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">04</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Screen Time e FamilyControls</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Screen Time e FamilyControls</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 O ORAI utiliza a API FamilyControls da Apple para a funcionalidade de bloqueio de aplicativos. É importante entender:
               </p>
@@ -169,7 +169,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">05</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Geração de Oração com Inteligência Artificial</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Geração de Oração com Inteligência Artificial</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 O ORAI usa inteligência artificial para gerar orações personalizadas. Veja como funciona:
               </p>
@@ -190,7 +190,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">06</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Armazenamento e Segurança</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Armazenamento e Segurança</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 A maioria dos seus dados é armazenada localmente no seu dispositivo usando UserDefaults e Core Data do iOS, protegidos pelas medidas de segurança nativas da Apple.
               </p>
@@ -201,7 +201,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">07</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Seus Direitos (LGPD)</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Seus Direitos (LGPD)</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 Em conformidade com a Lei Geral de Proteção de Dados (LGPD), você tem os seguintes direitos:
               </p>
@@ -223,7 +223,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">08</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Menores de Idade</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Menores de Idade</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 O ORAI não é direcionado a crianças menores de 13 anos. Não coletamos intencionalmente informações pessoais de crianças. Se você acredita que uma criança nos forneceu dados pessoais, entre em contato conosco imediatamente.
               </p>
@@ -231,14 +231,14 @@ function LegalContent() {
 
             <div className="mb-12">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">09</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Alterações nesta Política</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Alterações nesta Política</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos sobre alterações significativas através de notificação no aplicativo ou por e-mail. O uso continuado do ORAI após tais alterações constitui sua aceitação da política revisada.
               </p>
             </div>
 
             <div className="bg-[#1A1A1A] rounded-2xl p-10 text-center mt-[60px]">
-              <h4 className="font-serif text-[24px] text-white mb-3">Dúvidas sobre Privacidade?</h4>
+              <h4 className="font-headline text-[24px] text-white mb-3">Dúvidas sobre Privacidade?</h4>
               <p className="text-white/60 text-[14px] mb-6">Entre em contato com nosso responsável pelo tratamento de dados.</p>
               <Link href="mailto:contato@orai.site" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
                 contato@orai.site
@@ -251,7 +251,7 @@ function LegalContent() {
               <div className="inline-flex items-center gap-2 bg-[#FFF0EB] text-[#FF6B35] px-4 py-[6px] rounded-full text-[12px] font-semibold tracking-wider uppercase mb-6">
                 📋 Termos
               </div>
-              <h2 className="font-serif text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
+              <h2 className="font-headline text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
                 Termos de Uso
               </h2>
               <p className="text-[#6B6B6B] text-[16px] max-w-[500px] mx-auto">
@@ -264,7 +264,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">01</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Aceitação dos Termos</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Aceitação dos Termos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">
                 Ao baixar, instalar ou usar o aplicativo ORAI, você concorda com estes Termos de Uso. Se você não concordar com qualquer parte destes termos, não use o aplicativo.
               </p>
@@ -277,7 +277,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">02</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Descrição do Serviço</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Descrição do Serviço</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">O ORAI é um aplicativo cristão de hábito de oração que oferece:</p>
               <ul className="my-4">
                 {[
@@ -297,7 +297,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">03</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Uso Aceitável</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Uso Aceitável</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Ao usar o ORAI, você concorda em:</p>
               <ul className="my-4">
                 {[
@@ -317,7 +317,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">04</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Assinaturas e Pagamentos</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Assinaturas e Pagamentos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">O ORAI oferece um período de teste gratuito seguido de planos de assinatura premium:</p>
               <ul className="my-4">
                 {[
@@ -342,7 +342,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">05</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Funcionalidade de Bloqueio de Aplicativos</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Funcionalidade de Bloqueio de Aplicativos</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">A funcionalidade de bloqueio de aplicativos do ORAI:</p>
               <ul className="my-4">
                 {[
@@ -362,7 +362,7 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">06</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Conteúdo Gerado por IA</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Conteúdo Gerado por IA</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">As orações geradas pelo ORAI são criadas por inteligência artificial e têm caráter de sugestão espiritual. Ao usar este recurso, você entende que:</p>
               <ul className="my-4">
                 {[
@@ -380,13 +380,13 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">07</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Propriedade Intelectual</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Propriedade Intelectual</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Todo o conteúdo do ORAI, incluindo design, código, textos, images e marca, é propriedade exclusiva de Felippe Passaglia e está protegido por leis de direitos autorais. É proibido reproduzir, distribuir ou criar obras derivadas sem autorização expressa por escrito.</p>
             </div>
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">08</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Limitação de Responsabilidade</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Limitação de Responsabilidade</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">O ORAI é fornecido "como está", sem garantias de qualquer tipo. Não nos responsabilizamos por:</p>
               <ul className="my-4">
                 {[
@@ -405,18 +405,18 @@ function LegalContent() {
 
             <div className="mb-12 pb-12 border-b border-[#E8E8E8]">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">09</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Rescisão</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Rescisão</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Reservamo-nos o direito de encerrar ou suspender o acesso ao ORAI em caso de violação destes Termos de Uso. Você pode encerrar sua conta a qualquer momento desinstalando o aplicativo e cancelando sua assinatura.</p>
             </div>
 
             <div className="mb-12">
               <div className="text-[11px] font-semibold text-[#FF6B35] tracking-[2px] uppercase mb-2">10</div>
-              <h3 className="font-serif text-[26px] font-bold mb-5 leading-tight">Lei Aplicável</h3>
+              <h3 className="font-headline text-[26px] font-bold mb-5 leading-tight">Lei Aplicável</h3>
               <p className="text-[#444] text-[15px] mb-4 leading-[1.9]">Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Qualquer disputa decorrente do uso do ORAI será submetida à jurisdição dos tribunais brasileiros competentes.</p>
             </div>
 
             <div className="bg-[#1A1A1A] rounded-2xl p-10 text-center mt-[60px]">
-              <h4 className="font-serif text-[24px] text-white mb-3">Dúvidas sobre os Termos?</h4>
+              <h4 className="font-headline text-[24px] text-white mb-3">Dúvidas sobre os Termos?</h4>
               <p className="text-white/60 text-[14px] mb-6">Entre em contato com nossa equipe de suporte.</p>
               <Link href="mailto:contato@orai.site" className="inline-block bg-[#FF6B35] text-white px-8 py-3 rounded-full font-semibold text-[14px]">
                 contato@orai.site

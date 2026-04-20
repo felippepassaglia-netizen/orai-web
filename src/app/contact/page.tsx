@@ -30,7 +30,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#1A1A1A] font-sans antialiased">
+    <div className="min-h-screen bg-[#FAFAFA] text-[#1A1A1A] font-body antialiased">
       {/* Header */}
       <header className="bg-white border-b border-[#E8E8E8] px-10 py-6 sticky top-0 z-[100] flex items-center">
         <Link href="/" className="flex items-center gap-2 group">
@@ -43,7 +43,7 @@ export default function ContactPage() {
               <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm2 14H10v-1h4v1zm0-3H10v-1h4v1z" />
             </svg>
           </div>
-          <h1 className="font-serif text-[22px] font-bold">ORAI</h1>
+          <h1 className="font-headline text-[22px] font-bold">ORAI</h1>
         </div>
       </header>
 
@@ -52,7 +52,7 @@ export default function ContactPage() {
           <div className="inline-flex items-center gap-2 bg-[#FFF0EB] text-[#FF6B35] px-4 py-[6px] rounded-full text-[12px] font-semibold tracking-wider uppercase mb-6">
             <Mail className="w-3 h-3" /> Fale Conosco
           </div>
-          <h2 className="font-serif text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
+          <h2 className="font-headline text-[42px] font-bold leading-tight mb-4 text-[#1A1A1A]">
             Como podemos ajudar?
           </h2>
           <p className="text-[#6B6B6B] text-[16px]">

@@ -14,7 +14,7 @@ export default function Home() {
         {/* Lado Esquerdo: Conteúdo de Texto e Botão */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-10 max-w-2xl">
           <div className="space-y-6">
-            <h1 className="text-7xl md:text-[6.5rem] font-black tracking-tighter leading-[0.85]">
+            <h1 className="text-7xl md:text-[6.5rem] font-black tracking-tighter leading-[0.85] font-headline">
               Seu celular<br />
               está te<br />
               <span className="text-primary">afastando de<br />Deus</span>
