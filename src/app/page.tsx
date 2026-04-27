@@ -26,7 +26,12 @@ export default function Home() {
 
           {/* Botão App Store */}
           <div className="flex justify-center md:justify-start">
-            <a href="#" className="transition-transform hover:scale-105 active:scale-95 shadow-2xl rounded-2xl">
+            <a 
+              href="https://apps.apple.com/br/app/orai-ora%C3%A7%C3%A3o-di%C3%A1ria/id6761856102" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="transition-transform hover:scale-105 active:scale-95 shadow-2xl rounded-2xl"
+            >
               <div className="bg-black text-white rounded-2xl px-10 py-4 flex items-center gap-4 border border-white/10">
                 <svg className="w-10 h-10" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.5 13c-.01-3.12 2.54-4.63 2.66-4.7-1.44-2.11-3.69-2.39-4.49-2.42-1.92-.2-3.75 1.13-4.73 1.13-.97 0-2.48-1.1-4.08-1.07-2.1.03-4.04 1.23-5.11 3.12-2.18 3.8-.56 9.42 1.56 12.48 1.04 1.5 2.27 3.18 3.89 3.12 1.56-.06 2.15-1.01 4.04-1.01 1.88 0 2.43 1.01 4.07 0.98 1.67-.03 2.74-1.52 3.76-3 1.18-1.72 1.67-3.39 1.69-3.48-.04-.01-3.26-1.25-3.29-4.88zm-2.81-8.52c.86-1.05 1.44-2.51 1.28-3.97-1.25.05-2.77.84-3.67 1.89-.8.93-1.51 2.42-1.32 3.84 1.39.11 2.84-.71 3.71-1.76z"/>
